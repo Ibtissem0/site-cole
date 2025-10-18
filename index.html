@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ecole Royal</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@500;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background: #fefcf5;
+  color: #002147;
+  overflow-x: hidden;
+}
+
+/* ==== NAVBAR ==== */
+/* ==== NAVBAR ==== */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: transparent;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 25px;
+  z-index: 1000;
+  transition: background 0.4s ease, box-shadow 0.4s ease;
+}
+
+nav.scrolled {
+  background: rgba(0,33,71,0.95);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+nav .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+nav .logo img {
+  width: 60px;
+}
+
+nav .menu {
+  display: flex;
+  gap: 25px;
+}
+
+nav .menu a {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+nav .menu a:hover {
+  color: #f5c400;
+}
+
+nav .toggle {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* ==== HERO ==== */
+.hero {
+  height: 100vh;
+  background: url('bg.jpg') center/cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  color: white;
+  animation: fadeIn 2s ease;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,40,0.6);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  animation: slideDown 1.5s ease;
+}
+.hero-content h1 {
+  font-size: 3rem;
+  color: #f5c400;
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  line-height: 2;
+}
+
+/* ==== ACCREDITATION ==== */
+.accreditation {
+  padding: 100px 30px 60px;
+  max-width: 900px;
+  margin: auto;
+  animation: fadeUp 1.5s ease;
+}
+
+.accreditation h2 {
+  color: #f5c400;
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+}
+
+.accreditation ul {
+  list-style-type: disc;
+  padding-right: 25px;
+  line-height: 2;
+}
+
+.accreditation strong {
+  color: #002147;
+}
+
+.section-title {
+  color: #f5c400;
+  font-size: 1.6rem;
+  margin: 50px 0 20px;
+}
+
+.specialties {
+  display: flex;
+  padding: 30px;
+}
+
+.specialties ul {
+  list-style: none;
+  line-height: 2;
+}
+
+.specialties li {
+  font-size: 1.05rem;
+}
+
+/* ==== FORMATIONS ==== */
+.formations {
+  text-align: center;
+  padding: 100px 20px 60px;
+}
+
+.formations h2 {
+  font-size: 2rem;
+  margin-bottom: 40px;
+  color: #002147;
+  animation: fadeIn 1.5s ease;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  justify-items: center;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 280px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  overflow: hidden;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  animation: fadeUp 1.5s ease;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+
+.card img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+}
+
+.card button {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #f5c400;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 30px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.card button:hover {
+  background: #d4a900;
+  transform: scale(1.1);
+}
+
+.card p {
+  margin: 15px 0;
+  font-size: 1rem;
+  color: #002147;
+}
+
+/* ==== FOOTER ==== */
+footer {
+  background: #002147;
+  color: white;
+  padding: 40px 10px;
+  text-align: center;
+}
+
+.footer-logo {
+  width: 70px;
+  margin-bottom: 10px;
+}
+
+.socials img {
+  width: 24px;
+  margin: 0 8px;
+  filter: invert(100%);
+  transition: transform 0.3s;
+}
+
+.socials img:hover {
+  transform: scale(1.3);
+}
+
+/* ==== ANIMATIONS ==== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* ==== RESPONSIVE ==== */
+@media (max-width: 768px) {
+ nav .menu {
+    position: absolute;
+    top: 60px;
+    right: 0;
+    background: rgba(0,33,71,0.95);
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    display: none;
+    padding: 20px 0;
+  }
+
+  nav .menu.active {
+    display: flex;
+    animation: fadeIn 0.5s ease;
+  }
+
+  nav .toggle {
+    display: block;
+  }
+
+  .hero {
+    height: 85vh;
+  }
+
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+
+  .hero-content p {
+    font-size: 1rem;
+  }
+
+  .card img {
+    height: 350px;
+  }
+
+  .accreditation {
+    padding: 70px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    height: 75vh;
+  }
+
+  .hero-content h1 {
+    font-size: 1.6rem;
+  }
+
+  .hero-content p {
+    font-size: 0.9rem;
+  }
+
+  .accreditation h2 {
+    font-size: 1.4rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- 🔹 NAVBAR -->
+<nav>
+  <div class="logo">
+    <img src="logo.png" alt="Logo">
+  </div>
+  <div class="menu">
+    <a href="index.html">الرئيسية</a>
+    <a href="#about">الاعتماد</a>
+    <a href="#formations">التكوينات</a>
+  </div>
+  <div class="toggle">☰</div>
+</nav>
+
+<!-- 🔹 HERO -->
+<section id="home" class="hero">
+  <div class="hero-content">
+    <h1>ECOLE ROYAL</h1>
+    <p>اول مركز تكوين مهني خاص<br>في ولاية تيبازة<br>معتمد من طرف الدولة</p>
+  </div>
+</section>
+
+<!-- 🔹 ACCREDITATION SECTION -->
+<section id="about" class="accreditation">
+  <h2>اعتماد مؤسسة Royal Ecole للتكوين المهني</h2>
+  <ul>
+    <li><strong>اسم المؤسسة:</strong> Royal Ecole</li>
+    <li><strong>الاسم الكامل:</strong> المؤسسة الخاصة للتكوين المهني Royal Ecole</li>
+    <li><strong>الوضع : </strong> مؤسسة خاصّة ذات طابع مهني - تحت رقابة وإشراف وزارة التكوين والتعليم المهنيين</li>
+    <li><strong>رقم الاعتماد: </strong>  06 ماي 2025</li>
+    <li><strong>الإعتماد والتراخيص : </strong> قرار رقم 20 المؤرخ في 06 ماي 2025 يتضمن منح اعتماد موسسة الخاصة للتكوين المهني المرسوم التنفيذي رقم 162- 18 المؤرخ في 14 يونيو سنة 2018 المعدل والمتمم في 04 نوفمبر 2018 المذكورين أعلاه</li>
+  </ul>
+
+  <h3 class="section-title">التخصصات المتاحة في مؤسسة Royal Ecole</h3>
+  <div class="specialties">
+    <il>
+      <li> التجميل Esthétique</li>
+      <li> الماكياج Maquillage</li>
+      <li> مانيكير و بيديكير Manucure et pédicure</li>
+      <li> الحلاقة النسائية Coiffure Femme</li>
+      <li> الحلاقة الرجالية Coiffure Homme</li>
+    </il>
+  </div>
+
+  <h3 class="section-title">التخصصات المطلوبة في مؤسسة Royal Ecole</h3>
+  <div class="specialties">
+    <il>
+      <li> مربية الأطفال الصغار Education de jeunes enfants</li>
+      <li> الخياطة Couture</li>
+      <li> تقنيات الإشهار Techniques de Publicité</li>
+      <li> التجارة الدولية Commerce international</li>
+      <li> تسيير المخازن Gestion des stocks</li>
+      <li> أمين مكتب Secrétaire bureautique</li>
+      <li>تسيير الموارد البشرية Gestion des Ressources Humaines</li>
+      <li>التسويق Marketing</li>
+    </il>
+  </div>
+</section>
+
+<!-- 🔹 FORMATIONS -->
+<section id="formations" class="formations">
+  <h2>التكوينات الموجودة</h2>
+  <div class="cards">
+    <div class="card">
+      <img src="bg-coloration.jfif" alt="دورة صباغة الشعر">
+      <a href="index-coloration.html"><button>التسجيل</button></a>
+      <p>دورة صباغة الشعر</p>
+    </div>
+    <div class="card">
+      <img src="bg-h.jpg" alt="دورة الحلاقة الرجالية">
+      <a href="index-homme.html"><button>التسجيل</button></a>
+      <p>دورة الحلاقة الرجالية</p>
+    </div>
+    <div class="card">
+      <img src="bg-f.jfif" alt="دورة الحلاقة النسائية">
+      <a href="index-femme.html"><button>التسجيل</button></a>
+      <p>دورة الحلاقة النسائية</p>
+    </div>
+    <div class="card">
+      <img src="bg-face.jfif" alt="دورة التجميل">
+      <a href="index-ethestique.html"><button>التسجيل</button></a>
+      <p>دورة التجميل و مستحضرات التجميل</p>
+    </div>
+    <div class="card">
+      <img src="bg-makeup.jpg" alt="دورة الماكياج">
+      <a href="index-makeup.html"><button>التسجيل</button></a>
+      <p>دورة الماكياج</p>
+    </div>
+    <div class="card">
+      <img src="bg-manicure.jfif" alt="دورة المانكير و بيديكير">
+      <a href="index-manicure.html"><button>التسجيل</button></a>
+      <p>دورة مانيكير و بيديكير</p>
+    </div>
+  </div>
+</section>
+
+<!-- 🔹 FOOTER -->
+<footer>
+  <img src="logo.png" alt="Ecole Royal" class="footer-logo">
+  <p>© جميع الحقوق محفوظة 2025 Ecole Royal</p><br>
+  <div class="socials">
+    <a href="https://www.facebook.com/share/17cuxfaD2F/?mibextid=wwXIfr"><img src="facebbok.png" alt="Facebook" width="20px" height="25px"></a>
+    <a href="https://www.instagram.com/ecole_royal_?igsh=MWdpZDRsYzdnMDExOQ=="><img src="instagram.png" alt="Instagram" width="25px" height="29px"></a>
+    <a href="https://www.tiktok.com/@ecolroyal?_t=ZS-90d0kgcS2Dc&_r=1"><img src="tiktok.png" alt="TikTok" width="20px" height="25px"></a>
+    <a href="https://maps.app.goo.gl/vWx3rAbcB2Xf9K4z7?g_st=ic"><img src="locali.png" alt="Location" width="20px" height="25px"></a>
+  </div>
+</footer>
+
+<!-- 🔹 SCRIPT -->
+<script>
+const nav = document.querySelector("nav");
+window.addEventListener("scroll", () => {
+  if (window.scrollY > 50) {
+    nav.classList.add("scrolled");
+  } else {
+    nav.classList.remove("scrolled");
+  }
+});
+document.querySelector(".toggle").addEventListener("click", () => {
+  document.querySelector(".menu").classList.toggle("active");
+});
+</script>
+
+</body>
+</html>
+
